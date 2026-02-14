@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To My Beautiful Valentine</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rose-50: #fff1f2;
+            --rose-200: #fecdd3;
+            --rose-500: #f43f5e;
+            --rose-600: #e11d48;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .serif { font-family: 'Playfair Display', serif; }
+        .handwritten { font-family: 'Dancing Script', cursive; }
+
+        /* Floating Hearts Animation */
+        .heart-particle {
+            position: fixed;
+            color: rgba(244, 63, 94, 0.3);
+            pointer-events: none;
+            z-index: 0;
+            animation: float Up 10s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Glassmorphism Effect */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 32px 0 rgba(244, 63, 94, 0.1);
+        }
+
+        .reveal-text {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s ease-out;
+        }
+
+        .reveal-text.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .image-frame {
+            position: relative;
+            transition: transform 0.5s ease;
+        }
+
+        .image-frame:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        /* Message Box Animation */
+        #love-letter {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 1s ease-in-out;
+        }
+
+        #love-letter.open {
+            max-height: 1000px;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center py-12 px-4">
+
+    <!-- Floating Background Elements -->
+    <div id="hearts-container"></div>
+
+    <main class="max-w-3xl w-full z-10">
+        <!-- Hero Section -->
+        <section class="text-center mb-16">
+            <h1 class="serif text-5xl md:text-7xl text-rose-600 mb-4 animate-bounce">
+                Happy Valentine's Day
+            </h1>
+            <p class="text-rose-500 text-xl md:text-2xl font-light tracking-widest uppercase">
+                To My Beautiful panduu
+            </p>
+        </section>
+
+        <!-- Memory Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+            <div class="image-frame glass-card p-4 rounded-xl shadow-lg">
+                <div class="aspect-[4/5] bg-rose-100 rounded-lg flex items-center justify-center overflow-hidden">
+                    <img src="./2.jpg" alt="Our First Date" class="w-full h-full object-cover">
+                    </div>
+                <p class="handwritten text-center text-2xl mt-4 text-rose-600">First glance of you</p>
+            </div>
+
+            <div class="image-frame glass-card p-4 rounded-xl shadow-lg md:mt-12">
+                <div class="aspect-[4/5] bg-rose-100 rounded-lg flex items-center justify-center overflow-hidden">
+                    <img src="./1.jpg" alt="The most beautiful smile" class="w-full h-full object-cover">
+                    </div>
+                <p class="handwritten text-center text-2xl mt-4 text-rose-600">The most beautiful smile</p>
+            </div>
+        </div>
+
+        <!-- Interactive Letter -->
+        <div class="glass-card p-8 md:p-12 rounded-3xl text-center mb-16 relative overflow-hidden">
+            <div id="letter-preview" class="cursor-pointer">
+                <span class="text-5xl mb-4 block">✉️</span>
+                <h2 class="serif text-3xl text-rose-600 mb-4">I have a secret for you...</h2>
+                <button onclick="openLetter()" class="bg-rose-500 hover:bg-rose-600 text-white px-8 py-3 rounded-full transition-all shadow-md transform hover:-translate-y-1">
+                    Open Your Note
+                </button>
+            </div>
+
+            <div id="love-letter" class="text-left">
+                <div class="serif italic text-2xl text-rose-800 leading-relaxed space-y-6">
+                    <p class="reveal-text">My Dearest panduu,</p>
+                    <p class="reveal-text">
+                        Words often fall short when I try to describe how much you mean to me. You are the light in my quiet moments and the melody in my favorite songs.
+                    </p>
+                    <p class="reveal-text">
+                        Thank you for your kindness, Support, your laughter, and for being the beautiful soul that you are. I am so lucky to walk through life with you.
+                    </p>
+                    <p class="reveal-text handwritten text-4xl mt-8">With all my love, <br> Forever Yours Elephant ❤️</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quote Section -->
+        <footer class="text-center pb-12">
+            <p class="serif italic text-rose-400 text-lg">
+                "In all the world, there is no heart for me like yours Guu."
+            </p>
+        </footer>
+    </main>
+
+    <script>
+        // Generate floating hearts
+        function createHeart() {
+            const container = document.getElementById('hearts-container');
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.className = 'heart-particle';
+            
+            const size = Math.random() * 20 + 10;
+            const left = Math.random() * 100;
+            const duration = Math.random() * 5 + 5;
+            
+            heart.style.fontSize = `${size}px`;
+            heart.style.left = `${left}vw`;
+            heart.style.animationDuration = `${duration}s`;
+            heart.style.opacity = Math.random() * 0.5 + 0.2;
+            
+            container.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, duration * 1000);
+        }
+
+        setInterval(createHeart, 800);
+
+        // Open letter functionality
+        function openLetter() {
+            const preview = document.getElementById('letter-preview');
+            const letter = document.getElementById('love-letter');
+            const paragraphs = document.querySelectorAll('.reveal-text');
+            
+            preview.style.display = 'none';
+            letter.classList.add('open');
+            
+            paragraphs.forEach((p, index) => {
+                setTimeout(() => {
+                    p.classList.add('active');
+                }, index * 800);
+            });
+        }
+    </script>
+</body>
+</html>
